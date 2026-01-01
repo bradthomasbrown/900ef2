@@ -1,6 +1,6 @@
 {
-    "name": "@bradthomasbrown/anvil",
-    "description": "Minimal, unoptimized, and unaudited { bun, podman, foundry/anvil } library in JavaScript/TypeScript.",
+    "name": "@bradthomasbrown/900ef2",
+    "description": "Minimal, unoptimized, and unaudited { podman, containerized evm node (foundry's anvil, go-ethereum, etc. } library in JavaScript/TypeScript.",
     "version": "1.0.0",
     "author": "Brad Brown <https://t.me/bradthomasbrown>",
     "type": "module",
@@ -14,7 +14,7 @@
         "dist/"
     ],
     "exports": {
-        ".": "./dist/anvil.js"
+        ".": "./dist/900ef2.js"
     },
     "dependencies": {
         "@bradthomasbrown/ejra": "^1.0.5",

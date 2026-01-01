@@ -34,14 +34,26 @@ async function _178fae_(_89_:()=>boolean, _4a_:number, _ae_:number, _0b_:number,
     throw new Error("max attempts exceeded")
 }
 
+const _3c_:Set<string> = new Set();
+
 // "ethereum/client-go", "--dev --http --http.addr 0.0.0.0 --http.api eth,debug"
 // "ghcr.io/foundry-rs/foundry:v1.5.1", "anvil -b 1 --host 0.0.0.0"
 function _900ef2_(_80_:string, _c9_:null|string|string[]) {
 
     return class _33926d_ {
 
-        static async make(_5c_:{ verbose?:boolean, i?:number, b?:number, e?:number, j?:number, t?:number  }={}) {
-            const id = await Podman.run([["detach"], ["publish", "8545:8545"]], _80_, _c9_);
+        static async make(
+            _d0_:number,
+            _5c_:{
+                verbose?:boolean,
+                i?:number,
+                b?:number,
+                e?:number,
+                j?:number,
+                t?:number
+        }={}) {
+            const id = await Podman.run([["detach"], ["publish", `${_d0_}:${_d0_}`]], _80_, _c9_);
+            _3c_.add(id);
             let _bb_ = false;
             async function _78_(exit:string|number|Error) {
                 if (_bb_ === true) return; else _bb_ = true;
@@ -49,7 +61,7 @@ function _900ef2_(_80_:string, _c9_:null|string|string[]) {
                 process.off("unhandledRejection", _78_);
                 process.off("uncaughtException", _78_);
                 process.off("SIGINT", _78_);
-                await Podman.remove([["force"], ["time", 0]], id);
+                await Promise.all([..._3c_].map(id => Podman.remove([["force"], ["time", 0]], id)));
                 if (exit == "SIGINT") process.exit();
                 if (exit instanceof Error) throw exit;
             }
@@ -57,7 +69,7 @@ function _900ef2_(_80_:string, _c9_:null|string|string[]) {
             process.on("unhandledRejection", _78_);
             process.on("uncaughtException", _78_);
             process.on("SIGINT", _78_);
-            const node = new Node("localhost:8545");
+            const node = new Node(`localhost:${_d0_}`);
             let _cb_:Error|null|true = null;
             const _fb_ = () => node.blockNumber().then(() => _cb_ = true).catch(e =>_cb_ = e);
             let _45_ = _fb_();
