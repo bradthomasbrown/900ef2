@@ -17,8 +17,8 @@
         ".": "./dist/anvil.js"
     },
     "dependencies": {
-        "@bradthomasbrown/ejra": "^1.0.0",
-        "@bradthomasbrown/podman": "^1.1.6"
+        "@bradthomasbrown/ejra": "^1.0.5",
+        "@bradthomasbrown/podman": "^1.1.7"
     },
     "devDependencies": {
         "@types/bun": "^1.3.5",
